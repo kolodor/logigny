@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Résidence Ignisy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header et Navigation */
+        .main-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a252f;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        
+        .site-title h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .site-title p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background-color: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .user-details h3 {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        
+        .user-details p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .main-nav {
+            background-color: #34495e;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background-color: #3d566e;
+            border-bottom-color: #3498db;
+        }
+        
+        .nav-links a.active {
+            background-color: #2c3e50;
+            border-bottom-color: #2ecc71;
+        }
+        
+        .nav-links a i {
+            font-size: 18px;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 18px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .nav-btn.secondary {
+            background-color: #95a5a6;
+        }
+        
+        .nav-btn.secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        /* Container Principal */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #eaeaea;
+            padding: 25px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .sidebar-links {
+            list-style: none;
+        }
+        
+        .sidebar-links li {
+            margin: 5px 0;
+        }
+        
+        .sidebar-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            color: #2c3e50;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar-links a:hover {
+            background-color: #f8f9fa;
+            color: #3498db;
+            border-left-color: #3498db;
+        }
+        
+        .sidebar-links a.active {
+            background-color: #e8f4fc;
+            color: #3498db;
+            border-left-color: #3498db;
+            font-weight: 600;
+        }
+        
+        .sidebar-links a i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Contenu Principal */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background-color: #f8f9fa;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .page-title h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .page-title p {
+            color: #7f8c8d;
+            font-size: 15px;
+        }
+        
+        .content-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn.primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .action-btn.primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .action-btn.success {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .action-btn.success:hover {
+            background-color: #219653;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-top: 5px solid #3498db;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .dashboard-card.tenants {
+            border-top-color: #2ecc71;
+        }
+        
+        .dashboard-card.works {
+            border-top-color: #e74c3c;
+        }
+        
+        .dashboard-card.reports {
+            border-top-color: #f39c12;
+        }
+        
+        .dashboard-card.settings {
+            border-top-color: #9b59b6;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        
+        .card-icon.tenants {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .card-icon.works {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .card-icon.reports {
+            background: linear-gradient(135deg, #f39c12, #d68910);
+        }
+        
+        .card-icon.settings {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .card-more {
+            color: #95a5a6;
+            cursor: pointer;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .card-stats {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .card-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #95a5a6;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .quick-btn {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        
+        .quick-btn:hover {
+            background-color: #e8f4fc;
+            border-color: #3498db;
+            transform: translateY(-3px);
+        }
+        
+        .quick-btn i {
+            font-size: 24px;
+            color: #3498db;
+        }
+        
+        .quick-btn span {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        /* Recent Activity */
+        .recent-activity {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .activity-icon.tenant {
+            background-color: #2ecc71;
+        }
+        
+        .activity-icon.work {
+            background-color: #e74c3c;
+        }
+        
+        .activity-icon.system {
+            background-color: #3498db;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .activity-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #34495e;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            font-size: 14px;
+            color: #95a5a6;
+        }
+        
+        /* Iframe Container (pour les applications) */
+        .iframe-container {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            height: calc(100vh - 220px);
+        }
+        
+        .app-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eaeaea;
+                padding: 15px 0;
+            }
+            
+            .sidebar-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 0 20px;
+            }
+            
+            .sidebar-links li {
+                flex: 1;
+                min-width: 200px;
+            }
+            
+            .sidebar-links a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                gap: 8px;
+                padding: 15px;
+            }
+            
+            .sidebar-links a:hover {
+                border-left-color: transparent;
+                border-bottom-color: #3498db;
+            }
+            
+            .sidebar-links a.active {
+                border-left-color: transparent;
+                border-bottom-color: #3498db;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 12px 15px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .content-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+            
+            .quick-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-links {
+                flex-direction: column;
+            }
+            
+            .sidebar-links li {
+                min-width: 100%;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="site-title">
+                    <h1>Résidence Ignisy</h1>
+                    <p>Gestion des locataires et des travaux</p>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <h3>M. ALLAG Hakim</h3>
+                    <p>Gestionnaire</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="#" id="nav-dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                    <li><a href="#" id="nav-tenants"><i class="fas fa-users"></i> Locataires</a></li>
+                    <li><a href="#" id="nav-works"><i class="fas fa-tools"></i> Travaux</a></li>
+                    <li><a href="#" id="nav-reports"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                    <li><a href="#" id="nav-settings"><i class="fas fa-cog"></i> Paramètres</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="nav-btn secondary" id="helpBtn">
+                        <i class="fas fa-question-circle"></i> Aide
+                    </button>
+                    <button class="nav-btn" id="notificationsBtn">
+                        <i class="fas fa-bell"></i> Notifications
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Container Principal -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Navigation Rapide</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#" id="sidebar-dashboard" class="active"><i class="fas fa-home"></i> Tableau de bord</a></li>
+                    <li><a href="#" id="sidebar-tenants-list"><i class="fas fa-list"></i> Liste des locataires</a></li>
+                    <li><a href="#" id="sidebar-add-tenant"><i class="fas fa-user-plus"></i> Ajouter un locataire</a></li>
+                    <li><a href="#" id="sidebar-works-list"><i class="fas fa-clipboard-list"></i> Interventions en cours</a></li>
+                    <li><a href="#" id="sidebar-add-work"><i class="fas fa-wrench"></i> Nouvelle intervention</a></li>
+                    <li><a href="#" id="sidebar-calendar"><i class="fas fa-calendar-alt"></i> Calendrier</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Bâtiments</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#" data-building="A"><i class="fas fa-building"></i> Bâtiment A</a></li>
+                    <li><a href="#" data-building="B"><i class="fas fa-building"></i> Bâtiment B</a></li>
+                    <li><a href="#" data-building="C"><i class="fas fa-building"></i> Bâtiment C</a></li>
+                    <li><a href="#" data-building="D"><i class="fas fa-building"></i> Bâtiment D</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Statistiques</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#" id="stats-occupancy"><i class="fas fa-chart-pie"></i> Taux d'occupation</a></li>
+                    <li><a href="#" id="stats-works"><i class="fas fa-chart-line"></i> Interventions par mois</a></li>
+                    <li><a href="#" id="stats-costs"><i class="fas fa-euro-sign"></i> Coûts des travaux</a></li>
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <!-- Tableau de bord (page par défaut) -->
+            <div id="dashboard-content" class="fade-in">
+                <div class="content-header">
+                    <div class="page-title">
+                        <h2>Tableau de bord</h2>
+                        <p>Bienvenue dans le système de gestion de la Résidence Ignisy</p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="action-btn primary" id="quick-report">
+                            <i class="fas fa-file-pdf"></i> Rapport du jour
+                        </button>
+                        <button class="action-btn success" id="refresh-dashboard">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cartes de statistiques -->
+                <div class="dashboard-cards">
+                    <div class="dashboard-card tenants" id="card-tenants">
+                        <div class="card-header">
+                            <div class="card-icon tenants">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-more">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <div class="card-title">Locataires</div>
+                        <div class="card-stats" id="tenants-count">115</div>
+                        <div class="card-description">
+                            Gestion complète des locataires, contrats et informations de contact.
+                        </div>
+                        <div class="card-footer">
+                            <span id="occupied-count">40 occupés</span>
+                            <span id="vacant-count">75 vacants</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card works" id="card-works">
+                        <div class="card-header">
+                            <div class="card-icon works">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="card-more">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <div class="card-title">Travaux & Interventions</div>
+                        <div class="card-stats" id="works-count">5</div>
+                        <div class="card-description">
+                            Suivi des interventions en cours, planifiées et urgentes.
+                        </div>
+                        <div class="card-footer">
+                            <span id="urgent-works">1 urgent</span>
+                            <span id="inprogress-works">1 en cours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card reports">
+                        <div class="card-header">
+                            <div class="card-icon reports">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-more">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <div class="card-title">Rapports & Analyses</div>
+                        <div class="card-stats" id="reports-count">12</div>
+                        <div class="card-description">
+                            Rapports mensuels, statistiques d'occupation et analyses des coûts.
+                        </div>
+                        <div class="card-footer">
+                            <span>Ce mois: 3 rapports</span>
+                            <span><i class="fas fa-arrow-up" style="color: #2ecc71;"></i> 15%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card settings">
+                        <div class="card-header">
+                            <div class="card-icon settings">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="card-more">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <div class="card-title">Paramètres système</div>
+                        <div class="card-stats" id="settings-count">--</div>
+                        <div class="card-description">
+                            Configuration du système, gestion des utilisateurs et paramètres d'export.
+                        </div>
+                        <div class="card-footer">
+                            <span>Dernière sauvegarde: Aujourd'hui</span>
+                            <span><i class="fas fa-check" style="color: #2ecc71;"></i> Actif</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions rapides -->
+                <div class="quick-actions">
+                    <h3 class="section-title"><i class="fas fa-bolt"></i> Actions Rapides</h3>
+                    <div class="quick-buttons">
+                        <a href="#" class="quick-btn" id="quick-add-tenant">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Ajouter un locataire</span>
+                        </a>
+                        <a href="#" class="quick-btn" id="quick-add-work">
+                            <i class="fas fa-tools"></i>
+                            <span>Nouvelle intervention</span>
+                        </a>
+                        <a href="#" class="quick-btn" id="quick-print-tenants">
+                            <i class="fas fa-print"></i>
+                            <span>Imprimer liste locataires</span>
+                        </a>
+                        <a href="#" class="quick-btn" id="quick-export-data">
+                            <i class="fas fa-file-export"></i>
+                            <span>Exporter les données</span>
+                        </a>
+                        <a href="#" class="quick-btn" id="quick-view-calendar">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Voir le calendrier</span>
+                        </a>
+                        <a href="#" class="quick-btn" id="quick-send-notification">
+                            <i class="fas fa-bell"></i>
+                            <span>Envoyer une notification</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Activité récente -->
+                <div class="recent-activity">
+                    <h3 class="section-title"><i class="fas fa-history"></i> Activité Récente</h3>
+                    <ul class="activity-list" id="activity-list">
+                        <!-- Activités chargées par JavaScript -->
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Application Locataires (iframe) -->
+            <div id="tenants-content" class="iframe-container" style="display: none;">
+                <iframe src="about:blank" class="app-iframe" id="tenants-iframe" frameborder="0"></iframe>
+            </div>
+            
+            <!-- Application Travaux (iframe) -->
+            <div id="works-content" class="iframe-container" style="display: none;">
+                <iframe src="about:blank" class="app-iframe" id="works-iframe" frameborder="0"></iframe>
+            </div>
+            
+            <!-- Page Rapports -->
+            <div id="reports-content" style="display: none;">
+                <div class="content-header">
+                    <div class="page-title">
+                        <h2>Rapports & Analyses</h2>
+                        <p>Génération de rapports et analyses statistiques</p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="action-btn primary" id="generate-monthly-report">
+                            <i class="fas fa-file-pdf"></i> Rapport mensuel
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 60px 20px; color: #7f8c8d;">
+                    <i class="fas fa-chart-bar" style="font-size: 60px; margin-bottom: 20px; color: #bdc3c7;"></i>
+                    <h3>Module Rapports</h3>
+                    <p>Cette fonctionnalité est en cours de développement.</p>
+                    <p>Utilisez les applications "Locataires" et "Travaux" pour générer des rapports spécifiques.</p>
+                </div>
+            </div>
+            
+            <!-- Page Paramètres -->
+            <div id="settings-content" style="display: none;">
+                <div class="content-header">
+                    <div class="page-title">
+                        <h2>Paramètres du système</h2>
+                        <p>Configuration et préférences</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 60px 20px; color: #7f8c8d;">
+                    <i class="fas fa-cog" style="font-size: 60px; margin-bottom: 20px; color: #bdc3c7;"></i>
+                    <h3>Module Paramètres</h3>
+                    <p>Cette fonctionnalité est en cours de développement.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="copyright">
+                <p>© 2024 Résidence Ignisy - Système de gestion v1.0</p>
+                <p>Dernière mise à jour: <span id="current-date"></span></p>
+            </div>
+            
+            <ul class="footer-links">
+                <li><a href="#" id="footer-help">Aide</a></li>
+                <li><a href="#" id="footer-contact">Contact</a></li>
+                <li><a href="#" id="footer-privacy">Confidentialité</a></li>
+                <li><a href="#" id="footer-terms">Conditions</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Données de l'application
+        const appData = {
+            tenants: {
+                total: 115,
+                occupied: 40,
+                vacant: 75,
+                occupancyRate: 34.8
+            },
+            works: {
+                total: 5,
+                urgent: 1,
+                inProgress: 1,
+                completed: 2,
+                planned: 1
+            },
+            recentActivity: [
+                {
+                    type: 'tenant',
+                    title: 'Nouveau locataire ajouté',
+                    description: 'M. SAMURA - Bâtiment A, CH 14',
+                    time: 'Il y a 2 heures',
+                    icon: 'fa-user-plus'
+                },
+                {
+                    type: 'work',
+                    title: 'Intervention urgente créée',
+                    description: 'Serrure bloquée - Bâtiment A, CH 9',
+                    time: 'Il y a 5 heures',
+                    icon: 'fa-exclamation-triangle'
+                },
+                {
+                    type: 'work',
+                    title: 'Intervention terminée',
+                    description: 'Fuite robinet - Bâtiment A, CH 14',
+                    time: 'Il y a 1 jour',
+                    icon: 'fa-check-circle'
+                },
+                {
+                    type: 'system',
+                    title: 'Sauvegarde automatique',
+                    description: 'Sauvegarde des données effectuée',
+                    time: 'Il y a 1 jour',
+                    icon: 'fa-save'
+                },
+                {
+                    type: 'tenant',
+                    title: 'Contrat mis à jour',
+                    description: 'Famille ABUBAKAR MAHAMUD - Bâtiment D',
+                    time: 'Il y a 2 jours',
+                    icon: 'fa-file-contract'
+                }
+            ]
+        };
+        
+        // État de l'application
+        let currentPage = 'dashboard';
+        let tenantsAppLoaded = false;
+        let worksAppLoaded = false;
+        
+        // URLs des applications
+		const tenantsAppURL = 'tableau_locataires.html';  // au lieu du data: URI
+		const worksAppURL = 'suivi_travaux.html';         // au lieu du data: URI
+        
+        // Initialisation
+        function init() {
+            // Mettre à jour la date actuelle
+            const now = new Date();
+            document.getElementById('current-date').textContent = now.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Charger les données du tableau de bord
+            loadDashboardData();
+            
+            // Événements de navigation principale
+            document.getElementById('nav-dashboard').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('dashboard');
+            });
+            
+            document.getElementById('nav-tenants').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('tenants');
+            });
+            
+            document.getElementById('nav-works').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+            });
+            
+            document.getElementById('nav-reports').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('reports');
+            });
+            
+            document.getElementById('nav-settings').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('settings');
+            });
+            
+            // Événements de la sidebar
+            document.getElementById('sidebar-dashboard').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('dashboard');
+            });
+            
+            document.getElementById('sidebar-tenants-list').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('tenants');
+            });
+            
+            document.getElementById('sidebar-works-list').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+            });
+            
+            document.getElementById('sidebar-add-tenant').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('tenants');
+                // Ici, on pourrait déclencher l'ouverture du modal d'ajout dans l'app locataires
+                showNotification('Ouvrir le formulaire d\'ajout de locataire');
+            });
+            
+            document.getElementById('sidebar-add-work').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+                // Ici, on pourrait déclencher l'ouverture du modal d'ajout dans l'app travaux
+                showNotification('Ouvrir le formulaire d\'ajout d\'intervention');
+            });
+            
+            document.getElementById('sidebar-calendar').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+                // Ici, on pourrait basculer vers l'onglet calendrier dans l'app travaux
+                showNotification('Ouvrir le calendrier des interventions');
+            });
+            
+            // Événements des bâtiments
+            document.querySelectorAll('[data-building]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const building = e.currentTarget.getAttribute('data-building');
+                    filterByBuilding(building);
+                });
+            });
+            
+            // Événements des statistiques
+            document.getElementById('stats-occupancy').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('reports');
+                showNotification('Afficher les statistiques d\'occupation');
+            });
+            
+            document.getElementById('stats-works').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('reports');
+                showNotification('Afficher les statistiques des interventions');
+            });
+            
+            document.getElementById('stats-costs').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('reports');
+                showNotification('Afficher les coûts des travaux');
+            });
+            
+            // Événements des cartes du dashboard
+            document.getElementById('card-tenants').addEventListener('click', () => {
+                switchPage('tenants');
+            });
+            
+            document.getElementById('card-works').addEventListener('click', () => {
+                switchPage('works');
+            });
+            
+            // Événements des actions rapides
+            document.getElementById('quick-add-tenant').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('tenants');
+                showNotification('Ouvrir le formulaire d\'ajout de locataire');
+            });
+            
+            document.getElementById('quick-add-work').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+                showNotification('Ouvrir le formulaire d\'ajout d\'intervention');
+            });
+            
+            document.getElementById('quick-print-tenants').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Génération de la liste des locataires en cours...');
+            });
+            
+            document.getElementById('quick-export-data').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Export des données en cours...');
+            });
+            
+            document.getElementById('quick-view-calendar').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('works');
+                showNotification('Ouverture du calendrier...');
+            });
+            
+            document.getElementById('quick-send-notification').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Envoi d\'une notification aux occupants...');
+            });
+            
+            // Événements des boutons d'action
+            document.getElementById('quick-report').addEventListener('click', () => {
+                showNotification('Génération du rapport du jour...');
+            });
+            
+            document.getElementById('refresh-dashboard').addEventListener('click', () => {
+                loadDashboardData();
+                showNotification('Tableau de bord actualisé');
+            });
+            
+            document.getElementById('generate-monthly-report').addEventListener('click', () => {
+                showNotification('Génération du rapport mensuel...');
+            });
+            
+            document.getElementById('helpBtn').addEventListener('click', () => {
+                showNotification('Ouverture de l\'aide...');
+            });
+            
+            document.getElementById('notificationsBtn').addEventListener('click', () => {
+                showNotification('Affichage des notifications...');
+            });
+            
+            // Événements du footer
+            document.getElementById('footer-help').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Ouverture de l\'aide...');
+            });
+            
+            document.getElementById('footer-contact').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Ouverture des informations de contact...');
+            });
+            
+            document.getElementById('footer-privacy').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Ouverture de la politique de confidentialité...');
+            });
+            
+            document.getElementById('footer-terms').addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Ouverture des conditions d\'utilisation...');
+            });
+        }
+        
+        // Charger les données du tableau de bord
+        function loadDashboardData() {
+            // Mettre à jour les statistiques
+            document.getElementById('tenants-count').textContent = appData.tenants.total;
+            document.getElementById('occupied-count').textContent = `${appData.tenants.occupied} occupés`;
+            document.getElementById('vacant-count').textContent = `${appData.tenants.vacant} vacants`;
+            
+            document.getElementById('works-count').textContent = appData.works.total;
+            document.getElementById('urgent-works').textContent = `${appData.works.urgent} urgent`;
+            document.getElementById('inprogress-works').textContent = `${appData.works.inProgress} en cours`;
+            
+            // Charger l'activité récente
+            const activityList = document.getElementById('activity-list');
+            activityList.innerHTML = '';
+            
+            appData.recentActivity.forEach(activity => {
+                const item = document.createElement('li');
+                item.className = 'activity-item fade-in';
+                
+                item.innerHTML = `
+                    <div class="activity-icon ${activity.type}">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-description">${activity.description}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                `;
+                
+                activityList.appendChild(item);
+            });
+        }
+        
+        // Changer de page
+        function switchPage(page) {
+            // Cacher toutes les pages
+            document.getElementById('dashboard-content').style.display = 'none';
+            document.getElementById('tenants-content').style.display = 'none';
+            document.getElementById('works-content').style.display = 'none';
+            document.getElementById('reports-content').style.display = 'none';
+            document.getElementById('settings-content').style.display = 'none';
+            
+            // Désactiver tous les liens de navigation
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.sidebar-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Activer la page demandée
+            switch(page) {
+                case 'dashboard':
+                    document.getElementById('dashboard-content').style.display = 'block';
+                    document.getElementById('nav-dashboard').classList.add('active');
+                    document.getElementById('sidebar-dashboard').classList.add('active');
+                    currentPage = 'dashboard';
+                    break;
+                    
+                case 'tenants':
+                    document.getElementById('tenants-content').style.display = 'block';
+                    document.getElementById('nav-tenants').classList.add('active');
+                    document.getElementById('sidebar-tenants-list').classList.add('active');
+                    currentPage = 'tenants';
+                    
+                    // Charger l'application des locataires
+                    if (!tenantsAppLoaded) {
+                        document.getElementById('tenants-iframe').src = tenantsAppURL;
+                        tenantsAppLoaded = true;
+                    }
+                    break;
+                    
+                case 'works':
+                    document.getElementById('works-content').style.display = 'block';
+                    document.getElementById('nav-works').classList.add('active');
+                    document.getElementById('sidebar-works-list').classList.add('active');
+                    currentPage = 'works';
+                    
+                    // Charger l'application des travaux
+                    if (!worksAppLoaded) {
+                        document.getElementById('works-iframe').src = worksAppURL;
+                        worksAppLoaded = true;
+                    }
+                    break;
+                    
+                case 'reports':
+                    document.getElementById('reports-content').style.display = 'block';
+                    document.getElementById('nav-reports').classList.add('active');
+                    currentPage = 'reports';
+                    break;
+                    
+                case 'settings':
+                    document.getElementById('settings-content').style.display = 'block';
+                    document.getElementById('nav-settings').classList.add('active');
+                    currentPage = 'settings';
+                    break;
+            }
+            
+            // Animation de fondu
+            const activeContent = document.querySelector(`#${page}-content`);
+            if (activeContent) {
+                activeContent.classList.remove('fade-in');
+                void activeContent.offsetWidth; // Réinitialiser l'animation
+                activeContent.classList.add('fade-in');
+            }
+        }
+        
+        // Filtrer par bâtiment
+        function filterByBuilding(building) {
+            showNotification(`Filtrage des données pour le bâtiment ${building}`);
+            
+            // Ici, on pourrait envoyer un message aux iframes pour les filtrer
+            if (currentPage === 'tenants' && tenantsAppLoaded) {
+                // Envoyer un message à l'iframe locataires
+                const iframe = document.getElementById('tenants-iframe');
+                iframe.contentWindow.postMessage({
+                    action: 'filterByBuilding',
+                    building: building
+                }, '*');
+            }
+            
+            if (currentPage === 'works' && worksAppLoaded) {
+                // Envoyer un message à l'iframe travaux
+                const iframe = document.getElementById('works-iframe');
+                iframe.contentWindow.postMessage({
+                    action: 'filterByBuilding',
+                    building: building
+                }, '*');
+            }
+        }
+        
+        // Afficher une notification
+        function showNotification(message) {
+            // Créer une notification temporaire
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: #2ecc71;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 5px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 9999;
+                font-weight: 600;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            // Ajouter l'animation CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Supprimer la notification après 3 secondes
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Ouvrir l'application complète des locataires
+        function openTenantsFullApp() {
+            showNotification('Ouverture de l\'application complète des locataires...');
+            // En production, cela ouvrirait l'application réelle
+            // window.open('tableau_locataires.html', '_blank');
+        }
+        
+        // Ouvrir l'application complète des travaux
+        function openWorksFullApp() {
+            showNotification('Ouverture de l\'application complète des travaux...');
+            // En production, cela ouvrirait l'application réelle
+            // window.open('suivi_travaux.html', '_blank');
+        }
+        
+        // Écouter les messages des iframes
+        window.addEventListener('message', (event) => {
+            // Gérer les messages provenant des applications intégrées
+            if (event.data && event.data.action === 'switchPage') {
+                switchPage(event.data.page);
+            }
+        });
+        
+        // Démarrer l'application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

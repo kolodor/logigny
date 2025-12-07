@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau des Locataires - LOGIGNY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            font-size: 12px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+        
+        .controls {
+            background-color: #f8f9fa;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            padding: 8px 12px 8px 32px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+            font-size: 12px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 10px;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background-color: white;
+        }
+        
+        .status-info {
+            background-color: #e8f4fc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .status-info i {
+            color: #3498db;
+            font-size: 12px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+            font-size: 11px;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 8px 6px;
+            text-align: center;
+            font-weight: 600;
+            border-right: 1px solid #3a506b;
+            font-size: 11px;
+        }
+        
+        th:last-child {
+            border-right: none;
+        }
+        
+        td {
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+        
+        .building-header {
+            background-color: #34495e;
+            text-align: center;
+            font-size: 14px;
+            padding: 8px;
+        }
+        
+        .building-header.A {
+            background-color: #2c3e50;
+        }
+        
+        .building-header.B {
+            background-color: #34495e;
+        }
+        
+        .building-header.C {
+            background-color: #3d566e;
+        }
+        
+        .building-header.D {
+            background-color: #46637e;
+        }
+        
+        .column-header {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .occupant-cell {
+            position: relative;
+            min-height: 30px;
+            max-width: 120px;
+            word-wrap: break-word;
+        }
+        
+        .occupant-name {
+            padding: 4px;
+            background-color: #f8f9fa;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 10px;
+            line-height: 1.1;
+            max-height: 50px;
+            overflow: hidden;
+        }
+        
+        .occupant-name:hover {
+            background-color: #e9ecef;
+        }
+        
+        .empty-occupant {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .cell-actions {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            display: flex;
+            gap: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .occupant-cell:hover .cell-actions {
+            opacity: 1;
+        }
+        
+        .cell-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 9px;
+            color: white;
+            transition: transform 0.2s;
+        }
+        
+        .cell-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .edit-btn {
+            background-color: #3498db;
+        }
+        
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+        
+        .floor-indicator {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            background-color: #e8f4fc;
+            color: #2980b9;
+        }
+        
+        .floor-RDC {
+            background-color: #e8f6f3;
+            color: #27ae60;
+        }
+        
+        .floor-1 {
+            background-color: #fef9e7;
+            color: #f39c12;
+        }
+        
+        .floor-2 {
+            background-color: #fdedec;
+            color: #e74c3c;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .close-modal {
+            font-size: 20px;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 15px;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #3498db;
+        }
+        
+        .file-upload i {
+            font-size: 32px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .file-upload p {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .json-preview {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        footer {
+            background-color: #f8f9fa;
+            padding: 12px 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 11px;
+            border-top: 1px solid #eaeaea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .summary {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .summary-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .alert {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 12px;
+        }
+        
+        .alert-success {
+            background-color: #d5edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        /* Optimisations pour l'impression */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+                font-size: 9px;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            header {
+                padding: 8px 10px;
+                background-color: white !important;
+                color: black !important;
+                border-bottom: 2px solid #2c3e50;
+            }
+            
+            h1 {
+                font-size: 16px;
+                color: black;
+            }
+            
+            .subtitle {
+                font-size: 10px;
+                color: #666;
+            }
+            
+            .controls, .alert, .modal {
+                display: none !important;
+            }
+            
+            .table-container {
+                padding: 5px;
+                overflow: visible;
+            }
+            
+            table {
+                min-width: auto;
+                width: 100%;
+                font-size: 8px;
+                page-break-inside: avoid;
+            }
+            
+            th {
+                padding: 4px 3px;
+                font-size: 9px;
+                background-color: #f0f0f0 !important;
+                color: black !important;
+                border: 1px solid #ccc !important;
+            }
+            
+            td {
+                padding: 3px 2px;
+                font-size: 8px;
+                border: 1px solid #ddd;
+                line-height: 1.1;
+            }
+            
+            .building-header {
+                padding: 5px;
+                font-size: 10px;
+                background-color: #e0e0e0 !important;
+                color: black !important;
+                border: 1px solid #ccc;
+            }
+            
+            .occupant-cell {
+                min-height: auto;
+                max-width: 100px;
+            }
+            
+            .occupant-name {
+                background-color: transparent;
+                padding: 2px;
+                font-size: 8px;
+                max-height: none;
+                overflow: visible;
+            }
+            
+            .cell-actions {
+                display: none !important;
+            }
+            
+            .floor-indicator {
+                padding: 1px 4px;
+                font-size: 7px;
+            }
+            
+            footer {
+                padding: 8px 10px;
+                border-top: 1px solid #ccc;
+                font-size: 9px;
+                margin-top: 10px;
+                page-break-inside: avoid;
+            }
+            
+            .summary-value {
+                font-size: 14px;
+            }
+            
+            .summary-label {
+                font-size: 7px;
+            }
+            
+            /* Assurer que le tableau tient sur une page */
+            @page {
+                size: auto;
+                margin: 0.5cm;
+            }
+            
+            /* Éviter les sauts de page dans le tableau */
+            table, tr, td, th {
+                page-break-inside: avoid;
+            }
+            
+            /* Ajuster la hauteur des lignes pour l'impression */
+            tr {
+                height: 20px;
+            }
+            
+            /* Réduire encore plus les cellules pour l'impression */
+            .compact-view .occupant-name {
+                font-size: 7px;
+                padding: 1px;
+                line-height: 1;
+            }
+            
+            .compact-view td, .compact-view th {
+                padding: 2px 1px;
+            }
+        }
+        
+        /* Mode compact pour l'impression */
+        .compact-view table {
+            font-size: 8px;
+        }
+        
+        .compact-view td, .compact-view th {
+            padding: 3px 2px;
+        }
+        
+        .compact-view .occupant-name {
+            font-size: 8px;
+            padding: 2px;
+        }
+        
+        .compact-view .building-header {
+            font-size: 10px;
+            padding: 5px;
+        }
+        
+        .compact-toggle {
+            margin-left: 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        @media (max-width: 1200px) {
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .actions {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .summary {
+                width: 100%;
+                justify-content: space-around;
+                flex-wrap: wrap;
+            }
+            
+            .summary-item {
+                min-width: 80px;
+            }
+        }
+    </style>
+<script src="data/database.js"></script>
+<script>
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Charger la base de données
+        await database.loadDatabase();
+        
+        // Utiliser les données chargées
+        const data = database.loadFromLocalStorage() || await database.loadDatabase();
+        
+        // Initialiser votre application avec ces données
+        initApp(data.apartments, data.occupants);
+    });
+    
+    function initApp(apartmentsData, occupantsData) {
+        // Votre code d'initialisation existant
+        // Utilisez apartmentsData et occupantsData au lieu des données en dur
+    }
+</script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Tableau des Locataires LOGIGNY</h1>
+                <p class="subtitle">Gestion des occupants des bâtiments A, B, C et D - Mise à jour: 09/02/2024</p>
+            </div>
+            <div class="actions no-print">
+                <button class="btn btn-primary" id="addOccupantBtn">
+                    <i class="fas fa-user-plus"></i> Ajouter
+                </button>
+                <button class="btn btn-warning" id="importBtn">
+                    <i class="fas fa-file-import"></i> Importer
+                </button>
+                <button class="btn btn-success" id="exportBtn">
+                    <i class="fas fa-file-export"></i> Exporter
+                </button>
+                <button class="btn btn-secondary" id="printBtn">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+                <div class="compact-toggle no-print">
+                    <input type="checkbox" id="compactMode">
+                    <label for="compactMode">Mode compact</label>
+                </div>
+            </div>
+        </header>
+        
+        <div class="controls no-print">
+            <div class="filter-options">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+                </div>
+                
+                <select id="buildingFilter">
+                    <option value="all">Tous les bâtiments</option>
+                    <option value="A">Bâtiment A</option>
+                    <option value="B">Bâtiment B</option>
+                    <option value="C">Bâtiment C</option>
+                    <option value="D">Bâtiment D</option>
+                </select>
+                
+                <select id="floorFilter">
+                    <option value="all">Tous les étages</option>
+                    <option value="RDC">Rez-de-chaussée</option>
+                    <option value="1">1er étage</option>
+                    <option value="2">2ème étage</option>
+                </select>
+            </div>
+            
+            <div class="status-info">
+                <i class="fas fa-info-circle"></i>
+                <span id="occupancyStatus">Chargement des données...</span>
+            </div>
+        </div>
+        
+        <div class="alert alert-success" id="successAlert">
+            <i class="fas fa-check-circle"></i> <span id="successMessage"></span>
+        </div>
+        
+        <div class="alert alert-error" id="errorAlert">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorMessage"></span>
+        </div>
+        
+        <div class="table-container">
+            <table id="mainTable">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="building-header A">BATIMENT A</th>
+                        <th colspan="4" class="building-header B">BATIMENT B</th>
+                        <th colspan="4" class="building-header C">BATIMENT C</th>
+                        <th colspan="4" class="building-header D">BATIMENT D</th>
+                    </tr>
+                    <tr>
+                        <!-- Bâtiment A headers -->
+                        <th class="column-header">CH</th>
+                        <th class="column-header">M²</th>
+                        <th class="column-header">Étage</th>
+                        <th class="column-header">Occupant</th>
+                        
+                        <!-- Bâtiment B headers -->
+                        <th class="column-header">CH</th>
+                        <th class="column-header">M²</th>
+                        <th class="column-header">Étage</th>
+                        <th class="column-header">Occupant</th>
+                        
+                        <!-- Bâtiment C headers -->
+                        <th class="column-header">CH</th>
+                        <th class="column-header">M²</th>
+                        <th class="column-header">Étage</th>
+                        <th class="column-header">Occupant</th>
+                        
+                        <!-- Bâtiment D headers -->
+                        <th class="column-header">CH</th>
+                        <th class="column-header">M²</th>
+                        <th class="column-header">Étage</th>
+                        <th class="column-header">Occupant</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Les lignes du tableau seront générées par JavaScript -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="building-header A">27 LOGEMENTS</td>
+                        <td colspan="4" class="building-header B">27 LOGEMENTS</td>
+                        <td colspan="4" class="building-header C">29 LOGEMENTS</td>
+                        <td colspan="4" class="building-header D">32 LOGEMENTS</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <footer>
+            <div class="summary">
+                <div class="summary-item">
+                    <div class="summary-value" id="totalApartments">115</div>
+                    <div class="summary-label">Logements</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="occupiedApartments">0</div>
+                    <div class="summary-label">Occupés</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="vacantApartments">115</div>
+                    <div class="summary-label">Vacants</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="occupancyRate">0%</div>
+                    <div class="summary-label">Taux d'occupation</div>
+                </div>
+            </div>
+            <div>
+                <p>Dernière mise à jour: <span id="lastUpdate">09/02/2024</span></p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modal pour ajouter/modifier un occupant -->
+    <div class="modal" id="occupantModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Ajouter un occupant</h3>
+                <span class="close-modal" id="closeModal">&times;</span>
+            </div>
+            <form id="occupantForm">
+                <div class="form-group">
+                    <label for="apartmentNumber">Numéro de logement (CH)</label>
+                    <input type="text" id="apartmentNumber" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="building">Bâtiment</label>
+                    <input type="text" id="building" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="floor">Étage</label>
+                    <input type="text" id="floor" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="surface">Surface (m²)</label>
+                    <input type="text" id="surface" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="occupantName">Nom de l'occupant</label>
+                    <input type="text" id="occupantName" required placeholder="Entrez le nom complet de l'occupant">
+                </div>
+                <div class="form-group">
+                    <label for="occupantContact">Contact (téléphone/email)</label>
+                    <input type="text" id="occupantContact" placeholder="Facultatif">
+                </div>
+                <div class="form-group">
+                    <label for="moveInDate">Date d'emménagement</label>
+                    <input type="date" id="moveInDate">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Annuler</button>
+                    <button type="submit" class="btn btn-success" id="saveBtn">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal pour importer des données -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Importer des données depuis un fichier JSON</h3>
+                <span class="close-modal" id="closeImportModal">&times;</span>
+            </div>
+            
+            <div class="alert alert-warning" id="importWarning">
+                <i class="fas fa-exclamation-triangle"></i> L'importation remplacera toutes les données actuelles.
+            </div>
+            
+            <div class="form-group">
+                <label>Sélectionnez un fichier JSON</label>
+                <div class="file-upload" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Cliquez pour sélectionner un fichier</p>
+                    <p class="file-info">Format accepté: .json</p>
+                    <input type="file" id="jsonFileInput" class="file-input" accept=".json">
+                </div>
+                <div id="selectedFileName" style="margin-top: 8px; font-style: italic; font-size: 12px;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>Options d'importation</label>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="radio" name="importOption" value="replace" checked>
+                        Remplacer toutes les données
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="radio" name="importOption" value="merge">
+                        Fusionner avec les données existantes
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="checkbox" id="backupBeforeImport" checked>
+                        Créer une sauvegarde
+                    </label>
+                </div>
+            </div>
+            
+            <div class="json-preview" id="jsonPreview">
+                <pre id="jsonContent"></pre>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancelImportBtn">Annuler</button>
+                <button type="button" class="btn btn-success" id="confirmImportBtn" disabled>Importer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données initiales extraites du document
+        const apartmentsData = {
+            'A': [
+                {ch: '1', m2: 21, floor: 'RDC', occupant: ''},
+                {ch: '2', m2: 21, floor: 'RDC', occupant: ''},
+                {ch: '3', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '4', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '5', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '6', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '7', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '8', m2: 30, floor: '1', occupant: ''},
+                {ch: '9', m2: 33, floor: '1', occupant: ''},
+                {ch: '10', m2: 19, floor: '1', occupant: ''},
+                {ch: '11', m2: 19, floor: '1', occupant: ''},
+                {ch: '12', m2: 19, floor: '1', occupant: ''},
+                {ch: '13', m2: 19, floor: '1', occupant: ''},
+                {ch: '14', m2: 19, floor: '1', occupant: ''},
+                {ch: '15', m2: 19, floor: '1', occupant: ''},
+                {ch: '16', m2: 19, floor: '1', occupant: ''},
+                {ch: '17', m2: 19, floor: '1', occupant: ''},
+                {ch: '18', m2: 30, floor: '2', occupant: ''},
+                {ch: '19', m2: 33, floor: '2', occupant: ''},
+                {ch: '20', m2: 19, floor: '2', occupant: ''},
+                {ch: '21', m2: 19, floor: '2', occupant: ''},
+                {ch: '22', m2: 19, floor: '2', occupant: ''},
+                {ch: '23', m2: 19, floor: '2', occupant: ''},
+                {ch: '24', m2: 25, floor: '2', occupant: ''},
+                {ch: '25', m2: 19, floor: '2', occupant: ''},
+                {ch: '26', m2: 19, floor: '2', occupant: ''},
+                {ch: '114', m2: 33, floor: 'RDC', occupant: ''}
+            ],
+            'B': [
+                {ch: '27', m2: 21, floor: 'RDC', occupant: ''},
+                {ch: '28', m2: 21, floor: 'RDC', occupant: ''},
+                {ch: '29', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '30', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '31', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '32', m2: 33, floor: '1', occupant: ''},
+                {ch: '33', m2: 19, floor: '1', occupant: ''},
+                {ch: '34', m2: 19, floor: '1', occupant: ''},
+                {ch: '35', m2: 19, floor: '1', occupant: ''},
+                {ch: '36', m2: 19, floor: '1', occupant: ''},
+                {ch: '37', m2: 19, floor: '1', occupant: ''},
+                {ch: '38', m2: 19, floor: '1', occupant: ''},
+                {ch: '39', m2: 19, floor: '1', occupant: ''},
+                {ch: '40', m2: 19, floor: '1', occupant: ''},
+                {ch: '41', m2: 33, floor: '1', occupant: ''},
+                {ch: '42', m2: 30, floor: '1', occupant: ''},
+                {ch: '43', m2: 19, floor: '2', occupant: ''},
+                {ch: '44', m2: 19, floor: '2', occupant: ''},
+                {ch: '45', m2: 19, floor: '2', occupant: ''},
+                {ch: '46', m2: 19, floor: '2', occupant: ''},
+                {ch: '47', m2: 19, floor: '2', occupant: ''},
+                {ch: '48', m2: 19, floor: '2', occupant: ''},
+                {ch: '49', m2: 19, floor: '2', occupant: ''},
+                {ch: '50', m2: 19, floor: '2', occupant: ''},
+                {ch: '51', m2: 33, floor: '2', occupant: ''},
+                {ch: '52', m2: 30, floor: '2', occupant: ''},
+                {ch: '115', m2: 33, floor: 'RDC', occupant: ''}
+            ],
+            'C': [
+                {ch: '53', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '54', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '55', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '56', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '57', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '58', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '59', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '60', m2: 33, floor: 'RDC', occupant: ''},
+                {ch: '61', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '62', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '63', m2: 19, floor: '1', occupant: ''},
+                {ch: '64', m2: 19, floor: '1', occupant: ''},
+                {ch: '65', m2: 19, floor: '1', occupant: ''},
+                {ch: '66', m2: 19, floor: '1', occupant: ''},
+                {ch: '67', m2: 19, floor: '1', occupant: ''},
+                {ch: '68', m2: 19, floor: '1', occupant: ''},
+                {ch: '69', m2: 30, floor: '1', occupant: ''},
+                {ch: '70', m2: 33, floor: '1', occupant: ''},
+                {ch: '71', m2: 19, floor: '1', occupant: ''},
+                {ch: '72', m2: 19, floor: '1', occupant: ''},
+                {ch: '73', m2: 19, floor: '1', occupant: ''},
+                {ch: '74', m2: 19, floor: '1', occupant: ''},
+                {ch: '75', m2: 25, floor: '2', occupant: ''},
+                {ch: '76', m2: 19, floor: '2', occupant: ''},
+                {ch: '77', m2: 19, floor: '2', occupant: ''},
+                {ch: '78', m2: 30, floor: '2', occupant: ''},
+                {ch: '79', m2: 33, floor: '2', occupant: ''},
+                {ch: '80', m2: 19, floor: '2', occupant: ''},
+                {ch: '81', m2: 19, floor: '2', occupant: ''}
+            ],
+            'D': [
+                {ch: '82', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '83', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '84', m2: 33, floor: 'RDC', occupant: ''},
+                {ch: '85', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '86', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '87', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '88', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '89', m2: 25, floor: 'RDC', occupant: ''},
+                {ch: '90', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '91', m2: 19, floor: 'RDC', occupant: ''},
+                {ch: '92', m2: 19, floor: '1', occupant: ''},
+                {ch: '93', m2: 19, floor: '1', occupant: ''},
+                {ch: '94', m2: 19, floor: '1', occupant: ''},
+                {ch: '95', m2: 19, floor: '1', occupant: ''},
+                {ch: '96', m2: 19, floor: '1', occupant: ''},
+                {ch: '97', m2: 19, floor: '1', occupant: ''},
+                {ch: '98', m2: 19, floor: '1', occupant: ''},
+                {ch: '99', m2: 19, floor: '1', occupant: ''},
+                {ch: '100', m2: 19, floor: '1', occupant: ''},
+                {ch: '101', m2: 19, floor: '1', occupant: ''},
+                {ch: '102', m2: 30, floor: '1', occupant: ''},
+                {ch: '103', m2: 19, floor: '2', occupant: ''},
+                {ch: '104', m2: 19, floor: '2', occupant: ''},
+                {ch: '105', m2: 19, floor: '2', occupant: ''},
+                {ch: '106', m2: 19, floor: '2', occupant: ''},
+                {ch: '107', m2: 19, floor: '2', occupant: ''},
+                {ch: '108', m2: 19, floor: '2', occupant: ''},
+                {ch: '109', m2: 19, floor: '2', occupant: ''},
+                {ch: '110', m2: 19, floor: '2', occupant: ''},
+                {ch: '111', m2: 19, floor: '2', occupant: ''},
+                {ch: '112', m2: 19, floor: '2', occupant: ''},
+                {ch: '113', m2: 30, floor: '2', occupant: ''}
+            ]
+        };
+
+        // Données supplémentaires pour chaque occupant
+        const occupantsDetails = {};
+        
+        // État de l'application
+        let currentApartment = null;
+        let isEditMode = false;
+        let jsonDataToImport = null;
+        let compactMode = false;
+        
+        // DOM Elements
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const buildingFilter = document.getElementById('buildingFilter');
+        const floorFilter = document.getElementById('floorFilter');
+        const occupantModal = document.getElementById('occupantModal');
+        const importModal = document.getElementById('importModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeImportModal = document.getElementById('closeImportModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const cancelImportBtn = document.getElementById('cancelImportBtn');
+        const occupantForm = document.getElementById('occupantForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const apartmentNumberInput = document.getElementById('apartmentNumber');
+        const buildingInput = document.getElementById('building');
+        const floorInput = document.getElementById('floor');
+        const surfaceInput = document.getElementById('surface');
+        const occupantNameInput = document.getElementById('occupantName');
+        const occupantContactInput = document.getElementById('occupantContact');
+        const moveInDateInput = document.getElementById('moveInDate');
+        const addOccupantBtn = document.getElementById('addOccupantBtn');
+        const importBtn = document.getElementById('importBtn');
+        const printBtn = document.getElementById('printBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const occupancyStatus = document.getElementById('occupancyStatus');
+        const totalApartments = document.getElementById('totalApartments');
+        const occupiedApartments = document.getElementById('occupiedApartments');
+        const vacantApartments = document.getElementById('vacantApartments');
+        const occupancyRate = document.getElementById('occupancyRate');
+        const successAlert = document.getElementById('successAlert');
+        const successMessage = document.getElementById('successMessage');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMessage = document.getElementById('errorMessage');
+        const jsonFileInput = document.getElementById('jsonFileInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const selectedFileName = document.getElementById('selectedFileName');
+        const jsonPreview = document.getElementById('jsonPreview');
+        const jsonContent = document.getElementById('jsonContent');
+        const confirmImportBtn = document.getElementById('confirmImportBtn');
+        const mainTable = document.getElementById('mainTable');
+        const compactModeToggle = document.getElementById('compactMode');
+        
+        // Initialiser la date du jour comme valeur par défaut
+        moveInDateInput.valueAsDate = new Date();
+        
+        // Charger les données depuis le localStorage
+        function loadDataFromStorage() {
+            const savedData = localStorage.getItem('ignisyOccupants');
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    // Mettre à jour les occupants
+                    for (const building in parsedData.apartments) {
+                        if (apartmentsData[building]) {
+                            apartmentsData[building].forEach((apt, index) => {
+                                if (parsedData.apartments[building][index]) {
+                                    apt.occupant = parsedData.apartments[building][index].occupant || '';
+                                }
+                            });
+                        }
+                    }
+                    // Charger les détails des occupants
+                    if (parsedData.occupantsDetails) {
+                        Object.assign(occupantsDetails, parsedData.occupantsDetails);
+                    }
+                    
+                    showAlert('success', 'Données chargées depuis la sauvegarde locale');
+                } catch (error) {
+                    console.error('Erreur lors du chargement des données:', error);
+                    showAlert('error', 'Erreur lors du chargement des données sauvegardées');
+                }
+            }
+        }
+        
+        // Sauvegarder les données dans le localStorage
+        function saveDataToStorage() {
+            try {
+                const dataToSave = {
+                    apartments: {},
+                    occupantsDetails: occupantsDetails,
+                    lastUpdate: new Date().toLocaleDateString('fr-FR'),
+                    exportDate: new Date().toISOString()
+                };
+                
+                // Sauvegarder les occupants par bâtiment
+                for (const building in apartmentsData) {
+                    dataToSave.apartments[building] = apartmentsData[building];
+                }
+                
+                localStorage.setItem('ignisyOccupants', JSON.stringify(dataToSave));
+                updateLastUpdate();
+            } catch (error) {
+                console.error('Erreur lors de la sauvegarde:', error);
+                showAlert('error', 'Erreur lors de la sauvegarde des données');
+            }
+        }
+        
+        // Créer une sauvegarde des données actuelles
+        function createBackup() {
+            const backupData = {
+                apartments: JSON.parse(JSON.stringify(apartmentsData)),
+                occupantsDetails: JSON.parse(JSON.stringify(occupantsDetails)),
+                backupDate: new Date().toISOString()
+            };
+            
+            const backupStr = JSON.stringify(backupData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(backupStr);
+            const backupFileName = `ignisy_backup_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', backupFileName);
+            linkElement.click();
+            
+            return backupData;
+        }
+        
+        // Mettre à jour la date de dernière mise à jour
+        function updateLastUpdate() {
+            const lastUpdateElement = document.getElementById('lastUpdate');
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('fr-FR');
+            lastUpdateElement.textContent = formattedDate;
+            
+            // Mettre à jour le titre
+            const subtitle = document.querySelector('.subtitle');
+            subtitle.textContent = `Gestion des occupants des bâtiments A, B, C et D - Mise à jour: ${formattedDate}`;
+        }
+        
+        // Afficher une alerte
+        function showAlert(type, message) {
+            if (type === 'success') {
+                successMessage.textContent = message;
+                successAlert.style.display = 'block';
+                errorAlert.style.display = 'none';
+                
+                // Masquer l'alerte après 5 secondes
+                setTimeout(() => {
+                    successAlert.style.display = 'none';
+                }, 5000);
+            } else if (type === 'error') {
+                errorMessage.textContent = message;
+                errorAlert.style.display = 'block';
+                successAlert.style.display = 'none';
+            }
+        }
+        
+        // Basculer le mode compact
+        function toggleCompactMode() {
+            compactMode = compactModeToggle.checked;
+            if (compactMode) {
+                mainTable.classList.add('compact-view');
+            } else {
+                mainTable.classList.remove('compact-view');
+            }
+        }
+        
+        // Générer le tableau
+        function generateTable() {
+            tableBody.innerHTML = '';
+            
+            // Trouver le nombre maximum de lignes pour chaque bâtiment
+            const maxRows = Math.max(
+                apartmentsData.A.length,
+                apartmentsData.B.length,
+                apartmentsData.C.length,
+                apartmentsData.D.length
+            );
+            
+            // Créer les lignes
+            for (let i = 0; i < maxRows; i++) {
+                const row = document.createElement('tr');
+                
+                // Bâtiment A
+                addApartmentToRow(row, 'A', i);
+                
+                // Bâtiment B
+                addApartmentToRow(row, 'B', i);
+                
+                // Bâtiment C
+                addApartmentToRow(row, 'C', i);
+                
+                // Bâtiment D
+                addApartmentToRow(row, 'D', i);
+                
+                tableBody.appendChild(row);
+            }
+            
+            updateStatistics();
+        }
+        
+        // Ajouter un appartement à une ligne
+        function addApartmentToRow(row, building, index) {
+            const buildingData = apartmentsData[building];
+            
+            if (index < buildingData.length) {
+                const apt = buildingData[index];
+                
+                // Cellule CH
+                const chCell = document.createElement('td');
+                chCell.textContent = apt.ch;
+                row.appendChild(chCell);
+                
+                // Cellule M²
+                const m2Cell = document.createElement('td');
+                m2Cell.textContent = apt.m2;
+                row.appendChild(m2Cell);
+                
+                // Cellule Étage
+                const floorCell = document.createElement('td');
+                const floorIndicator = document.createElement('span');
+                floorIndicator.className = `floor-indicator floor-${apt.floor}`;
+                floorIndicator.textContent = apt.floor === 'RDC' ? 'RDC' : `Ét. ${apt.floor}`;
+                floorCell.appendChild(floorIndicator);
+                row.appendChild(floorCell);
+                
+                // Cellule Occupant
+                const occupantCell = document.createElement('td');
+                occupantCell.className = 'occupant-cell';
+                
+                const occupantName = document.createElement('div');
+                occupantName.className = 'occupant-name';
+                
+                if (apt.occupant) {
+                    occupantName.textContent = apt.occupant;
+                    occupantName.title = `Cliquer pour modifier ${apt.occupant}`;
+                    
+                    // Ajouter des informations supplémentaires si disponibles
+                    const occupantKey = `${building}-${apt.ch}`;
+                    if (occupantsDetails[occupantKey]) {
+                        occupantName.title += `\nContact: ${occupantsDetails[occupantKey].contact || 'Non renseigné'}`;
+                        occupantName.title += `\nDate d'emménagement: ${occupantsDetails[occupantKey].moveInDate || 'Non renseignée'}`;
+                    }
+                } else {
+                    occupantName.textContent = 'Vacant';
+                    occupantName.className += ' empty-occupant';
+                    occupantName.title = 'Cliquer pour ajouter un occupant';
+                }
+                
+                occupantCell.appendChild(occupantName);
+                
+                // Actions (modifier/supprimer) - seulement en mode non-impression
+                if (!compactMode) {
+                    const cellActions = document.createElement('div');
+                    cellActions.className = 'cell-actions no-print';
+                    
+                    const editBtn = document.createElement('div');
+                    editBtn.className = 'cell-btn edit-btn';
+                    editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+                    editBtn.title = 'Modifier';
+                    editBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openEditModal(building, index);
+                    });
+                    
+                    const deleteBtn = document.createElement('div');
+                    deleteBtn.className = 'cell-btn delete-btn';
+                    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    deleteBtn.title = 'Supprimer';
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteOccupant(building, index);
+                    });
+                    
+                    cellActions.appendChild(editBtn);
+                    if (apt.occupant) {
+                        cellActions.appendChild(deleteBtn);
+                    }
+                    
+                    occupantCell.appendChild(cellActions);
+                }
+                
+                // Ouvrir le modal au clic sur la cellule
+                occupantName.addEventListener('click', () => {
+                    openEditModal(building, index);
+                });
+                
+                row.appendChild(occupantCell);
+            } else {
+                // Cellules vides si le bâtiment a moins d'appartements
+                row.appendChild(document.createElement('td'));
+                row.appendChild(document.createElement('td'));
+                row.appendChild(document.createElement('td'));
+                row.appendChild(document.createElement('td'));
+            }
+        }
+        
+        // Ouvrir le modal pour ajouter/modifier un occupant
+        function openEditModal(building, index) {
+            const apt = apartmentsData[building][index];
+            currentApartment = {building, index};
+            
+            // Remplir les informations de l'appartement
+            apartmentNumberInput.value = apt.ch;
+            buildingInput.value = `Bâtiment ${building}`;
+            floorInput.value = apt.floor === 'RDC' ? 'Rez-de-chaussée' : `Étage ${apt.floor}`;
+            surfaceInput.value = `${apt.m2} m²`;
+            
+            // Remplir les informations de l'occupant
+            const occupantKey = `${building}-${apt.ch}`;
+            if (apt.occupant && occupantsDetails[occupantKey]) {
+                // Mode édition
+                isEditMode = true;
+                modalTitle.textContent = `Modifier l'occupant - CH ${apt.ch}`;
+                occupantNameInput.value = apt.occupant;
+                occupantContactInput.value = occupantsDetails[occupantKey].contact || '';
+                moveInDateInput.value = occupantsDetails[occupantKey].moveInDate || '';
+            } else {
+                // Mode ajout
+                isEditMode = false;
+                modalTitle.textContent = `Ajouter un occupant - CH ${apt.ch}`;
+                occupantNameInput.value = apt.occupant || '';
+                occupantContactInput.value = '';
+                moveInDateInput.value = new Date().toISOString().split('T')[0];
+            }
+            
+            // Afficher le modal
+            occupantModal.style.display = 'flex';
+            occupantNameInput.focus();
+        }
+        
+        // Supprimer un occupant
+        function deleteOccupant(building, index) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet occupant ?')) {
+                const apt = apartmentsData[building][index];
+                const occupantKey = `${building}-${apt.ch}`;
+                
+                // Réinitialiser l'occupant
+                apt.occupant = '';
+                
+                // Supprimer les détails
+                delete occupantsDetails[occupantKey];
+                
+                // Sauvegarder et régénérer le tableau
+                saveDataToStorage();
+                generateTable();
+                
+                showAlert('success', `Occupant supprimé du logement CH ${apt.ch}`);
+            }
+        }
+        
+        // Mettre à jour les statistiques
+        function updateStatistics() {
+            let total = 0;
+            let occupied = 0;
+            
+            for (const building in apartmentsData) {
+                total += apartmentsData[building].length;
+                occupied += apartmentsData[building].filter(apt => apt.occupant).length;
+            }
+            
+            const vacant = total - occupied;
+            const rate = total > 0 ? Math.round((occupied / total) * 100) : 0;
+            
+            totalApartments.textContent = total;
+            occupiedApartments.textContent = occupied;
+            vacantApartments.textContent = vacant;
+            occupancyRate.textContent = `${rate}%`;
+            
+            // Mettre à jour le statut
+            occupancyStatus.textContent = `${occupied} logements occupés sur ${total} (${vacant} vacants)`;
+        }
+        
+        // Filtrer le tableau
+        function filterTable() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedBuilding = buildingFilter.value;
+            const selectedFloor = floorFilter.value;
+            
+            const rows = tableBody.querySelectorAll('tr');
+            
+            rows.forEach((row, rowIndex) => {
+                let showRow = false;
+                const cells = row.querySelectorAll('td');
+                
+                // Vérifier chaque groupe de 4 cellules (un appartement)
+                for (let i = 0; i < cells.length; i += 4) {
+                    if (i + 3 >= cells.length) break;
+                    
+                    const chCell = cells[i];
+                    const m2Cell = cells[i+1];
+                    const floorCell = cells[i+2];
+                    const occupantCell = cells[i+3];
+                    
+                    // Déterminer le bâtiment en fonction de la position
+                    let building = '';
+                    if (i < 4) building = 'A';
+                    else if (i < 8) building = 'B';
+                    else if (i < 12) building = 'C';
+                    else building = 'D';
+                    
+                    // Vérifier les filtres
+                    const buildingMatch = selectedBuilding === 'all' || selectedBuilding === building;
+                    
+                    const floorText = floorCell.textContent.trim();
+                    const floorMatch = selectedFloor === 'all' || 
+                                     (selectedFloor === 'RDC' && floorText.includes('RDC')) ||
+                                     (selectedFloor === '1' && floorText.includes('1')) ||
+                                     (selectedFloor === '2' && floorText.includes('2'));
+                    
+                    const occupantText = occupantCell.querySelector('.occupant-name')?.textContent || '';
+                    const searchMatch = searchTerm === '' || 
+                                       chCell.textContent.toLowerCase().includes(searchTerm) ||
+                                       occupantText.toLowerCase().includes(searchTerm);
+                    
+                    if (buildingMatch && floorMatch && searchMatch && chCell.textContent) {
+                        showRow = true;
+                        // Mettre en surbrillance les correspondances de recherche
+                        if (searchTerm && occupantText.toLowerCase().includes(searchTerm)) {
+                            occupantCell.style.backgroundColor = '#fff9e6';
+                        } else {
+                            occupantCell.style.backgroundColor = '';
+                        }
+                    } else {
+                        // Réinitialiser la couleur de fond
+                        occupantCell.style.backgroundColor = '';
+                    }
+                }
+                
+                // Afficher ou masquer la ligne
+                row.style.display = showRow ? '' : 'none';
+            });
+        }
+        
+        // Exporter les données
+        function exportData() {
+            try {
+                const data = {
+                    apartments: apartmentsData,
+                    occupantsDetails: occupantsDetails,
+                    exportDate: new Date().toISOString(),
+                    schemaVersion: '1.0'
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                const exportFileName = `ignisy_occupants_${new Date().toISOString().slice(0,10)}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileName);
+                linkElement.click();
+                
+                showAlert('success', 'Données exportées avec succès');
+            } catch (error) {
+                console.error('Erreur lors de l\'exportation:', error);
+                showAlert('error', 'Erreur lors de l\'exportation des données');
+            }
+        }
+        
+        // Importer les données depuis un fichier JSON
+        function importData() {
+            importModal.style.display = 'flex';
+            jsonDataToImport = null;
+            confirmImportBtn.disabled = true;
+            selectedFileName.textContent = '';
+            jsonPreview.style.display = 'none';
+            jsonFileInput.value = '';
+        }
+        
+        // Valider les données JSON importées
+        function validateImportedData(data) {
+            // Vérifier la structure de base
+            if (!data || typeof data !== 'object') {
+                return { valid: false, message: 'Le fichier JSON ne contient pas un objet valide' };
+            }
+            
+            // Vérifier la présence des données des appartements
+            if (!data.apartments || typeof data.apartments !== 'object') {
+                return { valid: false, message: 'Données des appartements manquantes ou invalides' };
+            }
+            
+            // Vérifier la présence des bâtiments
+            const requiredBuildings = ['A', 'B', 'C', 'D'];
+            for (const building of requiredBuildings) {
+                if (!data.apartments[building] || !Array.isArray(data.apartments[building])) {
+                    return { valid: false, message: `Données manquantes pour le bâtiment ${building}` };
+                }
+                
+                // Vérifier la structure des appartements
+                for (const apt of data.apartments[building]) {
+                    if (!apt.ch || !apt.m2 || !apt.floor) {
+                        return { valid: false, message: `Structure d'appartement invalide dans le bâtiment ${building}` };
+                    }
+                }
+            }
+            
+            return { valid: true, message: 'Données JSON valides' };
+        }
+        
+        // Traiter le fichier JSON importé
+        function handleFileImport(file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const fileContent = e.target.result;
+                    const data = JSON.parse(fileContent);
+                    
+                    // Valider les données
+                    const validation = validateImportedData(data);
+                    if (!validation.valid) {
+                        showAlert('error', validation.message);
+                        confirmImportBtn.disabled = true;
+                        return;
+                    }
+                    
+                    // Afficher un aperçu des données
+                    jsonDataToImport = data;
+                    jsonContent.textContent = JSON.stringify(data, null, 2);
+                    jsonPreview.style.display = 'block';
+                    confirmImportBtn.disabled = false;
+                    
+                    // Afficher des informations sur le fichier
+                    const importOption = document.querySelector('input[name="importOption"]:checked').value;
+                    const buildingCount = Object.keys(data.apartments).length;
+                    let apartmentCount = 0;
+                    let occupantCount = 0;
+                    
+                    for (const building in data.apartments) {
+                        apartmentCount += data.apartments[building].length;
+                        occupantCount += data.apartments[building].filter(apt => apt.occupant).length;
+                    }
+                    
+                    selectedFileName.innerHTML = `
+                        <strong>Fichier:</strong> ${file.name}<br>
+                        <strong>Bâtiments:</strong> ${buildingCount}<br>
+                        <strong>Logements:</strong> ${apartmentCount}<br>
+                        <strong>Occupants:</strong> ${occupantCount}<br>
+                        <strong>Mode d'importation:</strong> ${importOption === 'replace' ? 'Remplacement' : 'Fusion'}
+                    `;
+                    
+                } catch (error) {
+                    console.error('Erreur lors de la lecture du fichier JSON:', error);
+                    showAlert('error', 'Erreur lors de la lecture du fichier JSON. Format invalide.');
+                    confirmImportBtn.disabled = true;
+                }
+            };
+            
+            reader.onerror = function() {
+                showAlert('error', 'Erreur lors de la lecture du fichier');
+                confirmImportBtn.disabled = true;
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // Confirmer l'importation des données
+        function confirmImport() {
+            if (!jsonDataToImport) {
+                showAlert('error', 'Aucune donnée à importer');
+                return;
+            }
+            
+            const importOption = document.querySelector('input[name="importOption"]:checked').value;
+            const backupBeforeImport = document.getElementById('backupBeforeImport').checked;
+            
+            // Créer une sauvegarde si demandé
+            if (backupBeforeImport) {
+                createBackup();
+            }
+            
+            if (importOption === 'replace') {
+                // Remplacer toutes les données
+                for (const building in jsonDataToImport.apartments) {
+                    if (apartmentsData[building]) {
+                        jsonDataToImport.apartments[building].forEach((importedApt, index) => {
+                            if (index < apartmentsData[building].length) {
+                                apartmentsData[building][index].occupant = importedApt.occupant || '';
+                            }
+                        });
+                    }
+                }
+                
+                // Remplacer les détails des occupants
+                Object.keys(occupantsDetails).forEach(key => delete occupantsDetails[key]);
+                if (jsonDataToImport.occupantsDetails) {
+                    Object.assign(occupantsDetails, jsonDataToImport.occupantsDetails);
+                }
+                
+            } else if (importOption === 'merge') {
+                // Fusionner les données (les nouvelles données écrasent les anciennes)
+                for (const building in jsonDataToImport.apartments) {
+                    if (apartmentsData[building]) {
+                        jsonDataToImport.apartments[building].forEach((importedApt, index) => {
+                            if (index < apartmentsData[building].length && importedApt.occupant) {
+                                apartmentsData[building][index].occupant = importedApt.occupant;
+                            }
+                        });
+                    }
+                }
+                
+                // Fusionner les détails des occupants
+                if (jsonDataToImport.occupantsDetails) {
+                    Object.assign(occupantsDetails, jsonDataToImport.occupantsDetails);
+                }
+            }
+            
+            // Sauvegarder et régénérer le tableau
+            saveDataToStorage();
+            generateTable();
+            
+            // Fermer le modal
+            importModal.style.display = 'none';
+            
+            // Afficher un message de confirmation
+            showAlert('success', 'Données importées avec succès');
+        }
+        
+        // Configurer l'impression optimisée
+        function setupPrint() {
+            // Activer le mode compact pour l'impression
+            mainTable.classList.add('compact-view');
+            
+            // Activer le mode d'impression dans le CSS
+            document.body.classList.add('printing');
+            
+            // Imprimer
+            window.print();
+            
+            // Restaurer après l'impression
+            setTimeout(() => {
+                mainTable.classList.remove('compact-view');
+                document.body.classList.remove('printing');
+                if (compactModeToggle.checked) {
+                    mainTable.classList.add('compact-view');
+                }
+            }, 100);
+        }
+        
+        // Initialisation
+        function init() {
+            // Charger les données sauvegardées
+            loadDataFromStorage();
+            
+            // Générer le tableau
+            generateTable();
+            
+            // Événements
+            searchInput.addEventListener('input', filterTable);
+            buildingFilter.addEventListener('change', filterTable);
+            floorFilter.addEventListener('change', filterTable);
+            
+            // Mode compact
+            compactModeToggle.addEventListener('change', toggleCompactMode);
+            
+            // Modal events - Gestion des occupants
+            closeModal.addEventListener('click', () => {
+                occupantModal.style.display = 'none';
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                occupantModal.style.display = 'none';
+            });
+            
+            // Modal events - Importation
+            closeImportModal.addEventListener('click', () => {
+                importModal.style.display = 'none';
+            });
+            
+            cancelImportBtn.addEventListener('click', () => {
+                importModal.style.display = 'none';
+            });
+            
+            // Fermer les modals en cliquant à l'extérieur
+            window.addEventListener('click', (e) => {
+                if (e.target === occupantModal) {
+                    occupantModal.style.display = 'none';
+                }
+                if (e.target === importModal) {
+                    importModal.style.display = 'none';
+                }
+            });
+            
+            // Soumission du formulaire d'occupant
+            occupantForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const building = currentApartment.building;
+                const index = currentApartment.index;
+                const apt = apartmentsData[building][index];
+                
+                // Mettre à jour l'occupant
+                apt.occupant = occupantNameInput.value.trim();
+                
+                // Sauvegarder les détails
+                const occupantKey = `${building}-${apt.ch}`;
+                occupantsDetails[occupantKey] = {
+                    contact: occupantContactInput.value.trim(),
+                    moveInDate: moveInDateInput.value,
+                    updatedAt: new Date().toISOString()
+                };
+                
+                // Sauvegarder et régénérer
+                saveDataToStorage();
+                generateTable();
+                filterTable();
+                
+                // Fermer le modal
+                occupantModal.style.display = 'none';
+                
+                // Message de confirmation
+                showAlert('success', `Occupant ${isEditMode ? 'modifié' : 'ajouté'} avec succès pour le logement CH ${apt.ch}`);
+            });
+            
+            // Bouton d'ajout manuel
+            addOccupantBtn.addEventListener('click', () => {
+                // Ouvrir le modal avec un appartement vide
+                currentApartment = null;
+                isEditMode = false;
+                modalTitle.textContent = 'Ajouter un occupant (sélection manuelle)';
+                
+                // Réinitialiser les champs
+                apartmentNumberInput.value = '';
+                apartmentNumberInput.removeAttribute('readonly');
+                buildingInput.value = '';
+                buildingInput.removeAttribute('readonly');
+                floorInput.value = '';
+                floorInput.removeAttribute('readonly');
+                surfaceInput.value = '';
+                surfaceInput.removeAttribute('readonly');
+                occupantNameInput.value = '';
+                occupantContactInput.value = '';
+                moveInDateInput.value = new Date().toISOString().split('T')[0];
+                
+                occupantModal.style.display = 'flex';
+                apartmentNumberInput.focus();
+            });
+            
+            // Bouton d'importation
+            importBtn.addEventListener('click', importData);
+            
+            // Bouton de confirmation d'importation
+            confirmImportBtn.addEventListener('click', confirmImport);
+            
+            // Bouton d'impression optimisée
+            printBtn.addEventListener('click', setupPrint);
+            
+            // Bouton d'export
+            exportBtn.addEventListener('click', exportData);
+            
+            // Gestion du téléchargement de fichier
+            fileUploadArea.addEventListener('click', () => {
+                jsonFileInput.click();
+            });
+            
+            // Glisser-déposer de fichier
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = '#3498db';
+                fileUploadArea.style.backgroundColor = '#f0f7ff';
+            });
+            
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.style.borderColor = '#ddd';
+                fileUploadArea.style.backgroundColor = '';
+            });
+            
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = '#ddd';
+                fileUploadArea.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length) {
+                    const file = e.dataTransfer.files[0];
+                    if (file.type === 'application/json' || file.name.endsWith('.json')) {
+                        jsonFileInput.files = e.dataTransfer.files;
+                        handleFileImport(file);
+                    } else {
+                        showAlert('error', 'Veuillez sélectionner un fichier JSON (.json)');
+                    }
+                }
+            });
+            
+            // Changement de fichier via input
+            jsonFileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    const file = e.target.files[0];
+                    handleFileImport(file);
+                }
+            });
+            
+            // Changer les options d'importation
+            document.querySelectorAll('input[name="importOption"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    if (jsonDataToImport && selectedFileName.textContent) {
+                        const importOption = document.querySelector('input[name="importOption"]:checked').value;
+                        const lines = selectedFileName.innerHTML.split('<br>');
+                        lines[lines.length - 1] = `<strong>Mode d'importation:</strong> ${importOption === 'replace' ? 'Remplacement' : 'Fusion'}`;
+                        selectedFileName.innerHTML = lines.join('<br>');
+                    }
+                });
+            });
+            
+            // Ajouter quelques exemples d'occupants pour la démonstration
+            if (!localStorage.getItem('ignisyOccupants')) {
+                // Ajouter quelques occupants d'exemple
+                apartmentsData.A[0].occupant = 'Dupont Jean';
+                occupantsDetails['A-1'] = {
+                    contact: 'jean.dupont@email.com',
+                    moveInDate: '2023-01-15',
+                    updatedAt: new Date().toISOString()
+                };
+                
+                apartmentsData.B[5].occupant = 'Martin Sophie';
+                occupantsDetails['B-32'] = {
+                    contact: '06 12 34 56 78',
+                    moveInDate: '2023-03-22',
+                    updatedAt: new Date().toISOString()
+                };
+                
+                apartmentsData.C[10].occupant = 'Leroy Philippe';
+                occupantsDetails['C-63'] = {
+                    contact: 'philippe.leroy@email.com',
+                    moveInDate: '2022-11-10',
+                    updatedAt: new Date().toISOString()
+                };
+                
+                apartmentsData.D[20].occupant = 'Garcia Maria';
+                occupantsDetails['D-102'] = {
+                    contact: '06 87 65 43 21',
+                    moveInDate: '2024-01-05',
+                    updatedAt: new Date().toISOString()
+                };
+                
+                saveDataToStorage();
+                generateTable();
+            }
+        }
+        
+        // Démarrer l'application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
